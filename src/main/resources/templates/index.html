@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Task Manager</title>
+    <style>
+        body { font-family: sans-serif; margin: 50px; background: #f4f4f4; }
+        .container { background: white; padding: 20px; border-radius: 8px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>My Project Tasks</h2>
+    <form action="/add" method="post">
+        <input type="text" name="title" placeholder="New Task..." required>
+        <button type="submit">Add Task</button>
+    </form>
+    <ul>
+        <li th:each="task : ${tasks}" style="margin-bottom: 10px;">
+        <span th:text="${task.title}"
+              th:style="${task.completed} ? 'text-decoration: line-through; color: gray;' : ''">
+        </span>
+            <a th:href="@{'/complete/' + ${task.id}}">[Done]</a>
+            <a th:href="@{'/delete/' + ${task.id}}" style="color: red;">[Delete]</a>
+        </li>
+    </ul>
+</div>
+</body>
+</html>
